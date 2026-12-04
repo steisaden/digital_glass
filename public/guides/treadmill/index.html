@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibration Treadmill Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Mulish:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product site that behaves like the owner's manual, made interactive
+   IDEA the printed manual itself: white pages, black line drawings, crimson check marks and arrows
+   PICTURE the treadmill as a large line drawing with 14 tappable part callouts; later a working remote, belt top view, error lookup
+   COLOUR paper white, ink #121417, crimson #c8102e for marks; warm grey #f2f1ee panels; night #0f1114 with #ff5a66
+   TYPE Sora 700 display + Mulish text, the manual's rounded geometric sans
+   LAYOUT title across the top, drawing full width beneath with parts list beside it; phone stacks title, drawing, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#121417,#eceae6);--soft:light-dark(#5b5f66,#a7abb2);--panel:light-dark(#f2f1ee,#1a1d22);--line:light-dark(#d9d7d2,#2c3037);--red:light-dark(#c8102e,#ff5a66);--redsoft:light-dark(#fbe7ea,#3a1a1f);--belt:light-dark(#2b2e34,#3b3f47);--ok:light-dark(#0d7a4f,#4fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.58 Mulish,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Mulish,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--red)}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.lede{color:var(--soft);font-size:18px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px);scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:9px 12px;border-radius:99px}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:none}
+.nav .brand{font-family:Sora,sans-serif;font-weight:700;margin-right:6px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:18px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fg{border-top:2px solid var(--ink);padding-top:6px}
+.fg b{display:block;font-family:Sora,sans-serif;font-size:clamp(20px,2vw,24px);white-space:nowrap}
+.fg span{font-size:14px;color:var(--soft)}
+.hero-pic{display:grid;gap:8px}
+.herofig{overflow-x:auto}
+.herofig svg{display:block;width:100%;height:auto}
+.fig{position:relative;min-height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.parts{list-style:none;margin:0;padding:0;columns:3;column-gap:28px;font-size:15px}
+.parts li{border-bottom:1px solid var(--line);break-inside:avoid}
+.parts button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;width:100%;padding:7px 4px;min-height:36px}
+.parts button:focus-visible{outline:2px solid var(--red)}
+.num{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800}
+.parts li.on .num,.badge.on circle{background:var(--red);fill:var(--red)}
+.parts li.on{font-weight:800}
+.partnote{margin-top:12px;font-size:15px;color:var(--soft);min-height:3em}
+.badge{cursor:pointer}
+.badge circle{fill:var(--ink)}
+.badge text{fill:var(--bg);font:800 13px Mulish,sans-serif}
+.tube-o{stroke:var(--ink);fill:none;stroke-linecap:round}
+.tube-i{stroke:var(--bg);fill:none;stroke-linecap:round}
+.shape{fill:var(--bg);stroke:var(--ink);stroke-width:2.4}
+.lead{stroke:var(--soft);stroke-width:1.2}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+.alt .card{background:var(--bg)}
+.band:not(.alt) .card{background:var(--panel);border-color:transparent}
+ol.steps{margin:0;padding-left:1.3em}
+ol.steps li{margin-bottom:6px;padding-left:4px}
+ul.ticks{margin:0;padding-left:1.1em}
+ul.ticks li{margin-bottom:5px}
+.sig{border-left:4px solid var(--red);background:var(--redsoft);padding:12px 14px;border-radius:0 10px 10px 0;margin:12px 0;font-size:15.5px}
+.sig b{color:var(--red)}
+.sig ul{margin:6px 0 0;padding-left:1.1em}
+.check{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.check label{display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;min-height:96px;font-weight:600;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--red)}
+.check label:has(input:checked){border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.check small{font-weight:400;color:var(--soft)}
+.count{font-weight:800}
+.btn{font:700 15px Mulish,sans-serif;min-height:44px;padding:10px 16px;border-radius:99px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.sim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.remote{width:150px;background:light-dark(#fff,#24282e);border:2.4px solid var(--ink);border-radius:75px;padding:34px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;justify-items:center}
+.rb{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer;font:800 24px Mulish,sans-serif}
+.rb:active{transform:scale(.94)}
+.rb:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.rb.pw{grid-column:1/3;background:var(--ink);color:var(--bg)}
+.rb.vib{grid-column:1/3;width:100%;border-radius:26px}
+.lcd{background:#0c0d0f;color:#f4f4f2;border-radius:14px;padding:16px;max-width:420px}
+.lcd .ind,.lcd .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lcd .ind span,.lcd .modes span{text-align:center;font-size:12px;padding:5px 2px;border-radius:6px;background:#1d1f23;color:#6c7078}
+.lcd .ind span.on,.lcd .modes span.on{background:#f4f4f2;color:#0c0d0f;font-weight:800}
+.lcd .val{font:700 clamp(44px,8vw,64px)/1.1 Sora,monospace;text-align:center;margin:10px 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.simmsg{margin-top:12px;font-size:15px;min-height:3em}
+.muted{color:var(--soft);font-size:14px}
+.planner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-weight:700;font-size:15px}
+.field input{font:16px Mulish,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=range]{accent-color:var(--red);width:100%;min-height:32px}
+.result{background:var(--ink);color:var(--bg);border-radius:16px;padding:22px}
+.result .big{font:700 clamp(30px,4vw,44px)/1.05 Sora,sans-serif;margin:4px 0 10px}
+.result p{margin:0 0 6px;color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800}
+td.n{white-space:nowrap}
+.tier.on td{background:var(--redsoft);font-weight:800}
+.belt-wrap{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.beltfig{position:relative;height:430px}
+.beltfig svg{position:absolute;inset:0;width:100%;height:100%}
+.codes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.codes .btn{font-family:Sora,sans-serif;min-width:64px}
+.codecard{border:2px solid var(--ink);border-radius:16px;padding:20px;background:var(--bg)}
+.codecard .code{font:700 44px/1 Sora,sans-serif;color:var(--red)}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.vid{border-radius:14px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.thumb{aspect-ratio:16/9;background:var(--ink);color:var(--bg);display:flex;align-items:flex-end;padding:12px;font:700 18px/1.15 Sora,sans-serif;position:relative}
+.thumb.v{aspect-ratio:auto;height:150px}
+.thumb i{position:absolute;top:10px;right:10px;font-style:normal;font:800 12px Mulish,sans-serif;background:var(--red);color:#fff;padding:3px 8px;border-radius:99px}
+.vid div.t{padding:12px;font-size:15px}
+.pitch{background:var(--ink);color:var(--bg)}
+.pitch p,.pitch li{color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.pitch .card{background:color-mix(in srgb,var(--ink) 88%,var(--bg));border-color:transparent;color:var(--bg)}
+.pitch a.cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:99px;margin-top:8px}
+footer{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+@media(max-width:900px){.hero-top,.hero-pic,.sim,.planner,.belt-wrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.check{grid-template-columns:repeat(2,minmax(0,1fr))}.parts{columns:2;column-gap:20px}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}.beltfig{height:380px;max-width:300px;margin:0 auto;width:100%}}
+@media(max-width:600px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.parts{columns:1}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.herofig svg{min-width:640px}.fig{min-height:250px}table{font-size:14px}th,td{padding:7px 5px}.remote{width:132px;padding:26px 12px}.rb{width:46px;height:46px}.sim{justify-items:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mv{animation:none!important}}
+.mv{animation:roll 1.2s linear infinite}
+@keyframes roll{to{stroke-dashoffset:-40}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections"><div class="in">
+<a class="brand" href="#top">Treadmill Guide</a>
+<a href="#unbox">Unbox</a><a href="#setup">Set up</a><a href="#use">Use</a><a href="#vibration">Vibration</a><a href="#maintain">Maintain</a><a href="#belt">Belt</a><a href="#errors">Error codes</a><a href="#warranty">Warranty</a><a href="#videos">Videos</a><a href="#specs">Specs</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+<div class="hero-top">
+<div>
+<h1>The vibration treadmill owner's guide, made interactive</h1>
+<p class="lede" style="margin-top:12px">Every page of the printed manual, from unboxing to error codes, with a working remote, a lubrication planner and a belt-fix helper. Tap any part to see what it does.</p>
+</div>
+<div class="figs">
+<div class="fg"><b>265 lb</b><span>max user (120 kg)</span></div>
+<div class="fg"><b>0.3–7.5</b><span>mph (0.5–12 km/h)</span></div>
+<div class="fg"><b>4 modes</b><span>standing vibration</span></div>
+<div class="fg"><b>3.54 in</b><span>folded height</span></div>
+</div>
+</div>
+<div class="hero-pic">
+<div class="herofig" id="hero"><svg id="tm" viewBox="24 8 924 432" role="img" aria-label="Line drawing of the treadmill with numbered parts"></svg></div>
+<div><ul class="parts" id="partlist"></ul><p class="partnote" id="partnote">Tap a number on the drawing or a name in the list.</p></div>
+</div>
+</div></header>
+
+<section class="band alt" id="unbox"><div class="wrap">
+<h2>Unbox and check every part</h2>
+<p>Open the carton carefully and keep the packaging until setup is done and the treadmill has passed a first functional check. Tick each item as you find it.</p>
+<div class="check" id="kit"></div>
+<p class="count" id="kitcount"></p>
+<div class="grid2">
+<div class="card"><h3>Inspection on receipt</h3><ul class="ticks">
+<li>Look for shipping damage, cracks, loose parts, damaged cords or deformation.</li>
+<li>Make sure the warning labels are present and readable.</li>
+<li>If anything is missing or damaged, do not operate the treadmill. Contact the supplier or an authorized service provider.</li></ul></div>
+<div class="card"><h3>Who it's for</h3><ul class="ticks">
+<li>Indoor household exercise, one user at a time.</li>
+<li>Walking or light running within the rated speed limits.</li>
+<li>Standing vibration exercise only as described in Vibration Mode.</li>
+<li>Not for commercial, medical, therapeutic, rehabilitation or diagnostic use, and not for children under 14.</li></ul></div>
+</div>
+<div class="sig"><b>NOTICE</b> Do not modify, disassemble or repair the product yourself. Damage or injury from unauthorized repair or modification is not covered by the warranty.</div>
+</div></section>
+
+<section class="band" id="setup"><div class="wrap">
+<h2>Set up in the right spot</h2>
+<div class="grid2">
+<div>
+<p>Use it only in a dry indoor room with good ventilation and space to step on, step off and get away in an emergency. Place it on a stable, level, hard surface, never on thick carpet, soft flooring or an unstable platform.</p>
+<div class="fig" style="min-height:300px"><svg viewBox="0 0 420 300" role="img" aria-label="Clearance plan: at least 600 mm on each side and 2000 mm behind">
+<rect x="20" y="10" width="380" height="280" rx="12" fill="var(--redsoft)"/>
+<rect x="150" y="30" width="120" height="150" rx="14" class="shape"/>
+<rect x="170" y="44" width="80" height="122" rx="6" fill="var(--belt)"/>
+<text x="210" y="24" text-anchor="middle" font-size="13" fill="var(--soft)" font-family="Mulish">front (display end)</text>
+<g stroke="var(--red)" stroke-width="2" fill="none"><path d="M40 105H146M44 99l-6 6 6 6M142 99l6 6-6 6"/><path d="M274 105H380M278 99l-6 6 6 6M376 99l6 6-6 6"/><path d="M210 186V282M204 190l6-6 6 6M204 278l6 6 6-6"/></g>
+<g font-family="Mulish" font-weight="800" font-size="15" fill="var(--ink)" text-anchor="middle" paint-order="stroke" stroke="var(--redsoft)" stroke-width="5"><text x="92" y="96">≥ 600 mm</text><text x="92" y="128" font-weight="600" font-size="13">24 in</text><text x="328" y="96">≥ 600 mm</text><text x="328" y="128" font-weight="600" font-size="13">24 in</text><text x="290" y="232">≥ 2000 mm (79 in)</text><text x="290" y="252" font-weight="600" font-size="13">behind: emergency dismount area</text></g>
+</svg></div>
+<p class="muted">Clear rear area at least as wide as the treadmill. Measure from its outermost points. Where local rules require a larger free area, follow them.</p>
+</div>
+<div>
+<div class="card"><h3>Power</h3>
+<table><tbody><tr><td>Rated voltage</td><td class="n">120 V~</td></tr><tr><td>Frequency</td><td class="n">60 Hz</td></tr><tr><td>Input current</td><td class="n">6.25 A</td></tr></tbody></table>
+<ul class="ticks" style="margin-top:10px"><li>Plug into a properly grounded outlet only. Do not modify the plug or use an unapproved adapter.</li><li>No extension cords unless expressly approved by the manufacturer and allowed by local electrical rules.</li><li>Don't run the cord under the treadmill, carpets or through doorways, and never pull the treadmill by its cord.</li><li>Switch off before inserting or removing the plug.</li></ul></div>
+<div class="card" style="margin-top:16px"><h3>Unfold the handrail</h3><ol class="steps"><li>Switch off and make sure the belt has fully stopped.</li><li>Raise the handrail uprights to the operating position.</li><li>Open both side handrails until they lock.</li><li>Confirm the whole handrail assembly is secure before starting.</li></ol>
+<p class="muted" style="margin-top:8px">To fold: switch off and unplug, push the black handrail unlock lever, fold both side handrails inward, then lower the uprights slowly with both hands. Never let it drop.</p></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:24px">
+<div class="card"><h3>Tablet holder</h3><ol class="steps"><li>Switch off, unplug and wait for the belt to stop.</li><li>Position the holder on the top handrail.</li><li>Insert and tighten both locking knobs.</li><li>Check it's firm before placing a tablet in it. No heavy loads, and don't use the treadmill if the holder is loose.</li></ol></div>
+<div class="card"><h3>Safety key</h3><ol class="steps"><li>Place the magnetic end on the safety key socket.</li><li>Clip it securely to your clothing before every start.</li><li>Keep the cord free, not wrapped around the handrail, and clear of the belt, rollers and folding joints.</li><li>Test it before each use: pulling the cord must stop the belt.</li></ol></div>
+</div>
+<div class="sig"><b>WARNING</b> Never operate the treadmill with the handrail folded, and never fold or unfold it while the belt is moving. Do not use the handrails for dips, hanging, swinging or climbing. Keep hands clear of folding joints and pinch points.</div>
+</div></section>
+
+<section class="band alt" id="use"><div class="wrap">
+<h2>Try the remote before you step on</h2>
+<p>Press the buttons on this demo remote to see what the display does. Before each use, check that the handrail is locked, the cord and safety key are undamaged, and the safety key stops the belt when pulled.</p>
+<div class="sim">
+<div class="remote" aria-label="Demo remote">
+<button class="rb pw" id="bPow" aria-label="Power: start or stop"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+<button class="rb" id="bMin" aria-label="Slow down">−</button>
+<button class="rb" id="bPlus" aria-label="Speed up">+</button>
+<button class="rb vib" id="bVib" aria-label="Vibration mode: start or change">⇄</button>
+</div>
+<div>
+<div class="lcd" aria-live="polite"><div class="ind" id="ind"><span>Time</span><span>Speed</span><span>Steps</span><span>Distance</span></div><div class="val" id="val">0:00</div><div class="modes" id="modes"><span>Light</span><span>Strong</span><span>Light +</span><span>Strong +</span></div></div>
+<p class="simmsg" id="msg">Standby. Clip the safety key to your clothing, then press power.</p>
+<p class="muted">Demo only: the clock runs 10× fast and the step count is estimated. The remote never replaces the safety key; pulling the key stops the belt immediately.</p>
+</div>
+</div>
+<div class="grid3" style="margin-top:22px">
+<div class="card"><h3>Start</h3><ol class="steps"><li>Handrail fully unfolded and locked.</li><li>Safety key clipped to your clothing.</li><li>Plug in and switch on; the display shows standby.</li><li>Press power to start the belt.</li></ol></div>
+<div class="card"><h3>Change speed</h3><p>Press + or − for one step at a time. Hold + to climb continuously within the rated range; hold − to drop to the lowest setting. Start slow and change speed gradually.</p></div>
+<div class="card"><h3>Stop</h3><p>Press power. The belt slows to a stop and workout data resets after one minute. Wait until the belt has fully stopped before stepping off.</p></div>
+</div>
+<div class="grid2" style="margin-top:20px">
+<div class="card"><h3>Remote batteries</h3><p>2 × AAA (LR03) 1.5 V alkaline, not included. Point it at the console receiver; range is about 3 m (10 ft). If it stops responding, replace the batteries or check polarity. Don't mix old and new batteries.</p><div class="sig" style="margin-bottom:0"><b>Keep batteries away from children.</b> Swallowing one can cause serious injury or death. Get medical help immediately if a battery is swallowed.</div></div>
+<div class="card"><h3>Pairing a new remote</h3><p>The included remote comes paired. For a replacement:</p><ol class="steps"><li>Power the treadmill off.</li><li>Hold any button on the remote while powering the treadmill on.</li><li>The display shows all segments while it pairs, then a code such as <b>3-tSt</b> when paired (the first digit can be 1 to 4).</li></ol></div>
+</div>
+<div class="sig"><b>Incline support</b> Switch off and unplug before adjusting it, keep fingers away from its pinch points, and never run the treadmill unless the incline support is fully extended and the front end is stable.</div>
+</div></section>
+
+<section class="band" id="vibration"><div class="wrap">
+<h2>Vibration mode: five minutes, then ten to cool down</h2>
+<div class="grid2">
+<div>
+<p>Vibration only works with the belt fully stopped and the treadmill in standby. Press ⇄ to start in mode 1, press again to switch modes. Each session ends by itself after 5 minutes; press power to stop sooner. Rest at least 10 minutes before the next session, which keeps the vibration motor from overheating and gives your body time to recover.</p>
+<div class="grid2" style="gap:12px">
+<div class="card"><h3>Light</h3><p class="muted" style="margin:0">Light vibration, high frequency</p></div>
+<div class="card"><h3>Strong</h3><p class="muted" style="margin:0">Strong vibration, high frequency</p></div>
+<div class="card"><h3>Light superposition</h3><p class="muted" style="margin:0">Light vibration plus light shifting</p></div>
+<div class="card"><h3>Strong superposition</h3><p class="muted" style="margin:0">Strong vibration plus strong shifting</p></div>
+</div>
+</div>
+<div>
+<div class="fig" style="min-height:260px"><svg viewBox="0 0 400 260" role="img" aria-label="Stand facing the display with both feet inside the marked area">
+<rect x="20" y="40" width="300" height="160" rx="22" class="shape"/><rect x="60" y="56" width="240" height="128" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+<rect x="290" y="70" width="40" height="100" rx="10" class="shape"/><text x="350" y="124" font-size="13" fill="var(--soft)" font-family="Mulish">display</text>
+<rect x="150" y="72" width="110" height="96" rx="6" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-dasharray="7 5"/>
+<g fill="var(--ink)"><ellipse cx="205" cy="100" rx="26" ry="11"/><ellipse cx="205" cy="140" rx="26" ry="11"/><circle cx="236" cy="100" r="7"/><circle cx="236" cy="140" r="7"/></g>
+<text x="205" y="232" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)" font-family="Mulish">Feet inside the marked area, facing the display</text>
+</svg></div>
+<div class="sig"><b>CAUTION</b><ul><li>Handrail fully unfolded and locked; hold the side handrail lightly for balance.</li><li>Don't walk, shift your feet, jump, sit, kneel or squat deeply while it vibrates.</li><li>Never stand sideways on the belt.</li><li>Step off slowly only after vibration has completely stopped.</li><li>Stop at once if you feel discomfort, pain, dizziness, numbness or loss of balance.</li></ul></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="maintain"><div class="wrap">
+<h2>Keep the deck smooth: your lubrication planner</h2>
+<div class="planner">
+<div class="card">
+<label class="field" for="hrs">Hours of use per week: <span id="hrsv"></span><input type="range" id="hrs" min="0.5" max="10" step="0.5" value="4"></label>
+<label class="field" for="last">Last lubricated<input type="date" id="last"></label>
+<table><thead><tr><th>Weekly use</th><th>Lubricate</th></tr></thead><tbody id="tiers"></tbody></table>
+</div>
+<div class="result" aria-live="polite"><div class="muted" style="color:inherit;opacity:.75">Next lubrication due</div><div class="big" id="due"></div><p id="dueSub"></p><p id="bottle"></p></div>
+</div>
+<div class="grid2" style="margin-top:22px">
+<div class="card"><h3>Lubrication steps</h3><ol class="steps"><li>Power off and unplug.</li><li>Wait for the belt to stop completely.</li><li>Lift one edge of the belt by hand.</li><li>Slide the silicone bottle's nozzle under the belt.</li><li>Lay two thin lines along the deck, one left and one right: about 10–15 mL in total.</li><li>Plug back in.</li><li>Run it empty at 2–3 km/h (1.2–1.9 mph) for 3–5 minutes. Stay nearby, off the belt.</li><li>Stop and check the belt moves smoothly without noise, vibration or slipping.</li><li>Wipe any lubricant off the belt's top surface, the frame or the floor.</li></ol></div>
+<div>
+<div class="card"><h3>Quick deck check</h3><p>With power off, unplugged and the belt stopped, lift one edge and touch the deck. Smooth and slightly oily means lubrication is sufficient. Dry, rough or sticky means it's time.</p></div>
+<div class="card" style="margin-top:16px"><h3>Cleaning</h3><p>After each use, wipe sweat, dust and footprints from the belt top, handrails and display with a soft dry or slightly damp cloth. Wipe the exterior weekly. Put mild cleaner on the cloth, never spray it on the treadmill, and keep liquid out of the motor area, display, switch and power inlet.</p></div>
+<div class="sig"><b>CAUTION</b> Use only the supplied silicone lubricant or an equivalent treadmill silicone recommended by the manufacturer. Never motor oil, cooking oil, grease, WD-40, spray lubricants or corrosive cleaners. Don't over-lubricate. If the belt slips, squeaks, feels sticky, gets hot or doesn't move smoothly after lubrication, stop and contact authorized service.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="belt"><div class="wrap">
+<h2>Belt drifting or slipping? Pick what you see</h2>
+<div class="belt-wrap">
+<div class="beltfig"><svg id="beltsvg" viewBox="0 0 300 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Top view of the belt and rear adjustment bolts"></svg></div>
+<div>
+<div class="row" role="group" aria-label="Belt symptom"><button class="btn" data-b="left">Drifts left</button><button class="btn" data-b="right">Drifts right</button><button class="btn" data-b="slip">Loose or slips</button><button class="btn" data-b="ok">Centered</button></div>
+<div class="card" aria-live="polite"><h3 id="bfixT"></h3><p id="bfix" style="margin:0"></p></div>
+<p style="margin-top:14px">Left and right are as you stand on the belt facing the display. Red reference marks on the rear foot guards show center; if the belt reaches or passes one, stop and adjust. Check lubrication first: a dry deck can feel just like a misaligned belt.</p>
+<div class="grid2">
+<div><h3>Before you adjust</h3><ol class="steps"><li>Treadmill on a stable, level surface.</li><li>Belt clean and properly lubricated.</li><li>Run it empty at 2–3 km/h (1.2–1.9 mph).</li><li>Watch the belt from the floor beside it.</li><li>Stop, switch off and unplug before turning any bolt.</li></ol></div>
+<div><h3>Stop and call service if</h3><ul class="ticks"><li>It won't center after 3–4 adjustment cycles.</li><li>It still slips after adjustment.</li><li>It rubs the side rail or makes unusual noise.</li><li>It becomes too tight or doesn't move smoothly.</li></ul></div>
+</div>
+<div class="sig"><b>CAUTION</b> Turn only the rear roller bolts through the rear access holes, with the supplied hex key and no power tools. Leave the front roller bolts to authorized service. Over-tightening can damage the motor, belt, deck or rollers.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="errors"><div class="wrap">
+<h2>Error code on the display? Look it up</h2>
+<p>Stop your workout and step off right away. Unless the code says otherwise: switch off, unplug, wait at least 30 seconds, plug back in and restart. The belt may move and the incline may adjust during an automatic calibration, so stay off the belt and keep hands, feet, hair, clothing, children and pets away until it finishes.</p>
+<div class="codes" id="codes" role="group" aria-label="Error codes"></div>
+<div class="codecard" aria-live="polite"><div class="code" id="cCode"></div><h3 id="cName" style="margin-top:8px"></h3><p id="cAct" style="margin-bottom:0"></p></div>
+<div class="sig"><b>If the code stays after calibration, comes back after a restart, or keeps appearing during use:</b> stop using the treadmill and contact customer service or an authorized service technician. Do not disassemble it or attempt repairs yourself.</div>
+</div></section>
+
+<section class="band" id="warranty"><div class="wrap">
+<h2>Service and warranty</h2>
+<div class="grid3">
+<div class="card"><h3>Have this ready</h3><ul class="ticks"><li>Product name and model</li><li>Serial number, on the rating label</li><li>Date, place and proof of purchase</li><li>Description of the issue</li><li>Error code, if shown</li><li>Photos or video of the issue</li></ul></div>
+<div class="card"><h3>What's covered</h3><p>A limited warranty against defects in materials and workmanship under normal indoor household use. During the warranty period, defective parts caused by manufacturing defects may be repaired or replaced. The period and terms vary by country, region, seller or distributor: check your warranty card, invoice or seller policy. Your statutory consumer rights still apply.</p></div>
+<div class="card"><h3>Wear parts</h3><p>These wear with use and may not be covered unless a manufacturing defect is confirmed: running belt, deck surface, transport wheels, safety key with clip, silicone lubricant and remote batteries.</p></div>
+</div>
+<div class="card" style="margin-top:20px"><h3>Not covered: damage or failure caused by</h3>
+<ul class="ticks" style="columns:2;column-gap:32px" id="excl"></ul></div>
+<div class="sig"><b>Stop using it if</b> the belt doesn't move smoothly, slips, drifts or rubs the side rail; it makes unusual noise or vibration; the cord or plug is damaged; the handrail, safety key, remote or locking mechanism is damaged; or an error code remains after troubleshooting. Repairs are for authorized service personnel only.</div>
+</div></section>
+
+<section class="band alt" id="videos"><div class="wrap">
+<h2>Watch it done: the video series</h2>
+<p>Every section of this guide gets a full walkthrough and a vertical short you can watch standing beside the treadmill. Planned episodes, in production:</p>
+<div class="vids" id="vids"></div>
+</div></section>
+
+<section class="band" id="specs"><div class="wrap">
+<h2>Specifications</h2>
+<div class="scroll"><table><tbody>
+<tr><td>Product</td><td>Vibration treadmill</td></tr>
+<tr><td>Gross weight</td><td class="n">50 lb (22.5 kg)</td></tr>
+<tr><td>Net weight</td><td class="n">41 lb (18.6 kg)</td></tr>
+<tr><td>Max user weight</td><td class="n">265 lb (120 kg)</td></tr>
+<tr><td>Speed range</td><td class="n">0.3–7.5 mph (0.5–12 km/h)</td></tr>
+<tr><td>Vibration modes</td><td>4</td></tr>
+<tr><td>Product size</td><td>44.2 × 25.4 × 43.9 in (1122 × 644 × 1115 mm)</td></tr>
+<tr><td>Folded size</td><td>44.2 × 25.4 × 3.54 in (1122 × 644 × 90 mm)</td></tr>
+<tr><td>Running area</td><td>40.9 × 15.0 in (1038 × 380 mm)</td></tr>
+<tr><td>Power</td><td>120 V~, 60 Hz, 6.25 A</td></tr>
+</tbody></table></div>
+<div class="sig"><b>Keep children under 14 away from the treadmill.</b> Consult a physician before use if you are pregnant, have heart, blood pressure or musculoskeletal conditions, an implanted medical device, or any condition that may be affected by exercise. Wear athletic shoes; never use it barefoot.</div>
+</div></section>
+
+<section class="band pitch"><div class="wrap">
+<h2>For the manufacturer: your manual, as a website and a channel</h2>
+<p>This page was built from the printed owner's manual to show what the same content can do online. A QR code on the carton or rating label could open it on a phone, right beside the treadmill.</p>
+<div class="grid3" style="margin:18px 0">
+<div class="card"><h3>Findable answers</h3><p style="margin:0">Error codes, belt fixes and the lubrication schedule are one tap away instead of buried on page 16.</p></div>
+<div class="card"><h3>Shown, not described</h3><p style="margin:0">Each section pairs with a long walkthrough and a vertical short for YouTube, Shorts, Reels and TikTok.</p></div>
+<div class="card"><h3>Safety kept intact</h3><p style="margin:0">Every warning, limit and condition from the manual stays beside the step it belongs to.</p></div>
+</div>
+<p>Concept, site and video series by <b>Stephen.Tech</b>, Tulsa, Oklahoma.</p>
+<a class="cta" href="https://stephendottech.pro">Talk to Stephen.Tech</a>
+<p class="muted" style="color:inherit;opacity:.7;margin-top:10px">stephendottech.pro</p>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Independent concept built from the printed owner's manual. Not an official manufacturer website. Always follow the manual that shipped with your unit and the labels on the product.</p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Hero drawing ---------- */
+const parts=[
+ ['Tablet holder',[282,50],[350,26],'Clamps to the top handrail. Install only with the power off and unplugged, and never overload it.'],
+ ['Tablet holder locking knob',[292,92],[410,58],'Two knobs hold the tablet holder. Tighten both before placing a device in it.'],
+ ['Safety key with clip',[336,152],[430,126],'Magnetic key on a cord. Clip it to your clothing before every start; pulling it stops the belt immediately.'],
+ ['Handrail unlock lever',[306,183],[430,196],'Push it to release the lock before folding the handrail, with the power off and unplugged.'],
+ ['Side handrail',[250,183],[262,246],'Unfold both until they lock. Hold lightly for balance; never use for dips, hanging or climbing.'],
+ ['Handrail upright',[200,170],[128,150],'Raise to the operating position and confirm it is locked. Never run the treadmill folded.'],
+ ['LED display',[140,326],[70,262],'Shows time, speed, steps and distance, plus the active vibration mode and the 5-minute vibration timer.'],
+ ['Power switch',[108,348],[44,320],'Switch off before plugging in, unplugging, cleaning, folding or adjusting anything.'],
+ ['Power inlet',[198,352],[262,408],'For the supplied cord only. Keep liquids away and never pinch the cord under the frame.'],
+ ['Transport wheels',[124,376],[52,392],'For moving the folded treadmill. Get help if it exceeds your safe lifting capacity.'],
+ ['Incline support',[166,380],[176,424],'Must be fully extended so the front end is stable before you power on.'],
+ ['Running belt',[560,314],[560,262],'Keep it clean, lubricated and centered between the red reference marks at the rear.'],
+ ['Rear end cap',[858,306],[804,250],'Do not stand, sit or put concentrated weight on the front or rear end caps.'],
+ ['Belt adjustment access holes',[868,340],[930,300],'Insert the supplied hex key here to turn the rear roller bolts for alignment and tension.']
+];
+const tm=$('tm');
+const tube=(d,w)=>`<path d="${d}" class="tube-o" stroke-width="${w}"/><path d="${d}" class="tube-i" stroke-width="${w-5}"/>`;
+tm.innerHTML=`
+<ellipse cx="490" cy="392" rx="420" ry="12" fill="var(--panel)"/>
+<path d="M150 366 L168 392 M176 366 L168 392" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+<rect x="836" y="362" width="22" height="20" rx="4" class="shape"/>
+<rect x="104" y="318" width="770" height="48" rx="22" class="shape"/>
+<rect x="196" y="306" width="640" height="14" rx="7" fill="var(--belt)"/>
+<path d="M240 313 H800" stroke="var(--bg)" stroke-width="1.4" stroke-dasharray="14 26" opacity=".35" class="mv"/>
+<rect x="92" y="298" width="130" height="70" rx="26" class="shape"/>
+<rect x="118" y="314" width="44" height="22" rx="4" fill="#0c0d0f"/><text x="140" y="330" text-anchor="middle" font-size="13" font-weight="800" fill="#ff5a66" font-family="Sora">2.8</text>
+<rect x="102" y="340" width="12" height="16" rx="3" fill="var(--ink)"/>
+<circle cx="198" cy="352" r="6" class="shape"/>
+<circle cx="124" cy="376" r="13" class="shape"/><circle cx="124" cy="376" r="4" fill="var(--ink)"/>
+<rect x="832" y="300" width="58" height="68" rx="26" class="shape"/>
+<circle cx="868" cy="340" r="7" fill="var(--ink)"/>
+<path d="M852 300 h10" stroke="var(--red)" stroke-width="4"/>
+${tube('M207 312 V124 Q207 92 239 92 H346',22)}
+${tube('M212 183 H336',15)}
+<rect x="294" y="177" width="20" height="12" rx="3" fill="var(--ink)"/>
+<g transform="rotate(-16 256 64)"><rect x="222" y="34" width="68" height="48" rx="8" class="shape"/><rect x="230" y="41" width="52" height="34" rx="4" fill="var(--panel)"/></g>
+<path d="M262 84 L266 92" stroke="var(--ink)" stroke-width="3"/>
+<circle cx="292" cy="92" r="7" fill="var(--ink)"/>
+<rect x="326" y="86" width="16" height="12" rx="3" fill="var(--ink)"/>
+<path d="M334 98 V144" stroke="var(--ink)" stroke-width="2"/>
+<path d="M327 144 h14 l-3 14 h-8 z" fill="var(--red)"/>
+${parts.map((p,i)=>`<line class="lead" x1="${p[1][0]}" y1="${p[1][1]}" x2="${p[2][0]}" y2="${p[2][1]}"/>`).join('')}
+${parts.map((p,i)=>`<g class="badge" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p[0])}"><circle cx="${p[2][0]}" cy="${p[2][1]}" r="14"/><text x="${p[2][0]}" y="${p[2][1]+4.5}" text-anchor="middle">${i+1}</text></g>`).join('')}`;
+$('partlist').innerHTML=parts.map((p,i)=>`<li data-i="${i}"><button type="button" data-i="${i}"><span class="num">${i+1}</span>${esc(p[0])}</button></li>`).join('');
+const pick=i=>{
+  document.querySelectorAll('.badge').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  document.querySelectorAll('#partlist li').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  $('partnote').innerHTML=`<b style="color:var(--ink)">${i+1}. ${esc(parts[i][0])}.</b> ${esc(parts[i][3])}`;
+};
+document.addEventListener('click',e=>{const t=e.target.closest('.badge,#partlist button');if(t)pick(+t.dataset.i)});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.badge');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+t.dataset.i)}});
+pick(2);
+
+/* ---------- Kit checklist ---------- */
+const kit=[['User manual','× 1'],['Remote controller','× 1'],['Wrench (hex key)','× 1'],['Silicone lubricant','× 1, 25 mL'],['Tablet holder','× 1'],['Tablet holder locking knobs','× 2'],['Safety key with clip','× 1'],['Power cord','plug varies by region']];
+$('kit').innerHTML=kit.map((k,i)=>`<label for="k${i}"><input type="checkbox" id="k${i}">${esc(k[0])}<small>${esc(k[1])}</small></label>`).join('');
+const kc=()=>{const n=document.querySelectorAll('#kit input:checked').length;$('kitcount').textContent=n===kit.length?'All 8 items found. You are ready to set up.':`${n} of ${kit.length} items found.`};
+$('kit').addEventListener('change',kc);kc();
+
+/* ---------- Remote simulator ---------- */
+const S={run:false,spd:0,t:0,vib:-1,vt:0,cool:0,show:0,tick:0};
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const msg=m=>$('msg').textContent=m;
+const paint=()=>{
+  const inds=[...$('ind').children],ms=[...$('modes').children];
+  ms.forEach((m,i)=>m.classList.toggle('on',i===S.vib));
+  let v,on=-1;
+  if(S.vib>=0){v=fmt(S.vt);}
+  else if(S.run||S.t>0){on=S.show;const dist=S.dist||0;v=[fmt(S.t),S.spd.toFixed(1),String(Math.round(dist*2000)),dist.toFixed(2)][on];}
+  else if(S.cool>0){v=fmt(S.cool);}
+  else v='0:00';
+  inds.forEach((x,i)=>x.classList.toggle('on',i===on));
+  $('val').textContent=v;
+};
+let timer=setInterval(()=>{
+  const dt=10/4; // 10x speed, 4 ticks per second
+  if(S.run){S.t+=dt;S.dist=(S.dist||0)+S.spd*dt/3600;S.tick++;if(S.tick%10===0)S.show=(S.show+1)%4;}
+  if(S.vib>=0){S.vt-=dt;if(S.vt<=0){S.vib=-1;S.cool=600;msg('Vibration session ended after 5 minutes. Rest at least 10 minutes before the next one.');}}
+  else if(S.cool>0){S.cool=Math.max(0,S.cool-dt);if(S.cool===0)msg('Cool-down complete. Vibration mode is available again.');}
+  paint();
+},250);
+$('bPow').onclick=()=>{
+  if(S.vib>=0){S.vib=-1;S.cool=600;msg('Vibration stopped. Step off slowly, then rest 10 minutes before another session.');}
+  else if(S.run){S.run=false;S.spd=0;msg('Belt slowing to a stop. Wait until it has completely stopped before stepping off.');}
+  else{S.run=true;S.spd=0.3;S.t=0;S.dist=0;S.show=1;msg('Belt started at the lowest speed. Use + to speed up gradually.');}
+  paint();
+};
+$('bPlus').onclick=()=>{if(!S.run){msg('Press power to start the belt first.');return}S.spd=Math.min(7.5,+(S.spd+0.1).toFixed(1));S.show=1;S.tick=0;msg(S.spd>=7.5?'Top speed: 7.5 mph.':`Speed ${S.spd.toFixed(1)} mph.`);paint()};
+$('bMin').onclick=()=>{if(!S.run){msg('The belt is not running.');return}S.spd=Math.max(0.3,+(S.spd-0.1).toFixed(1));S.show=1;S.tick=0;msg(`Speed ${S.spd.toFixed(1)} mph.`);paint()};
+$('bVib').onclick=()=>{
+  if(S.run){msg('Vibration only works with the belt fully stopped and the treadmill in standby. Press power to stop first.');return}
+  if(S.vib<0&&S.cool>0){msg(`Cooling down: ${fmt(S.cool)} left before the next vibration session.`);return}
+  if(S.vib<0){S.vib=0;S.vt=300;S.t=0;msg('Mode 1, light vibration. Feet in the marked area, facing the display, hands lightly on the handrail.');}
+  else{S.vib=(S.vib+1)%4;msg(['Mode 1: light vibration.','Mode 2: strong vibration.','Mode 3: light vibration plus light shifting.','Mode 4: strong vibration plus strong shifting.'][S.vib]);}
+  paint();
+};
+paint();
+
+/* ---------- Lubrication planner ---------- */
+const tiers=[['Under 3 hr','Every 6 months',6],['3–5 hr','Every 3 months',3],['Over 5 hr','Every month',1]];
+const today=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const def=new Date(today.getFullYear(),today.getMonth()-2,today.getDate());
+$('last').value=iso(def);
+const plan=()=>{
+  const h=+$('hrs').value;$('hrsv').textContent=`${h} hr`;
+  const ti=h<3?0:h<=5?1:2;
+  $('tiers').innerHTML=tiers.map((t,i)=>`<tr class="tier${i===ti?' on':''}"><td>${t[0]} / week</td><td class="n">${t[1]}</td></tr>`).join('');
+  const [y,m,d]=($('last').value||iso(today)).split('-').map(Number);
+  const due=new Date(y,m-1+tiers[ti][2],d);
+  const days=Math.round((due-new Date(today.getFullYear(),today.getMonth(),today.getDate()))/864e5);
+  $('due').textContent=due.toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+  $('dueSub').textContent=days<0?`Overdue by ${-days} day${days===-1?'':'s'}. Check the deck and lubricate before your next workout.`:days===0?'Due today.':`In ${days} day${days===1?'':'s'}, at ${h} hours a week (${tiers[ti][1].toLowerCase()}).`;
+  $('bottle').textContent=`The supplied 25 mL bottle covers about 2 lubrications, roughly ${2*tiers[ti][2]} month${2*tiers[ti][2]===1?'':'s'} of use at this rate.`;
+};
+$('hrs').addEventListener('input',plan);$('last').addEventListener('change',plan);plan();
+
+/* ---------- Belt helper ---------- */
+const bfx={
+ ok:['Belt is centered','Nothing to adjust. Keep it between the two red reference marks and recheck after each lubrication.',0,[]],
+ left:['Turn the LEFT rear bolt clockwise ¼ turn','Unplugged and stopped, insert the hex key into the left rear access hole and turn clockwise a quarter turn. Run it empty at 2–3 km/h and watch. Repeat in ¼ turns until it centers.',-22,['L']],
+ right:['Turn the RIGHT rear bolt clockwise ¼ turn','Unplugged and stopped, insert the hex key into the right rear access hole and turn clockwise a quarter turn. Run it empty at 2–3 km/h and watch. Repeat in ¼ turns until it centers.',22,['R']],
+ slip:['Turn BOTH rear bolts clockwise ½ turn each','Tighten both rear bolts equally, half a turn each, then test. Check lubrication first, and don\'t over-tighten: a belt that is too tight can damage the motor, belt, deck or rollers.',0,['L','R']]
+};
+const arrow=(x)=>`<path d="M${x-16} 386 A16 16 0 1 1 ${x+12} 398" fill="none" stroke="var(--red)" stroke-width="3.4"/><path d="M${x+12} 398 l-10 2 l4 -10 z" fill="var(--red)"/>`;
+const belt=k=>{
+  const [t,txt,off,bolts]=bfx[k];
+  $('bfixT').textContent=t;$('bfix').textContent=txt;
+  document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===k));
+  $('beltsvg').innerHTML=`
+<text x="150" y="16" text-anchor="middle" font-size="13" fill="var(--soft)" font-family="Mulish">Front (display)</text>
+<rect x="40" y="26" width="220" height="388" rx="28" class="shape"/>
+<rect x="54" y="30" width="192" height="58" rx="18" fill="var(--panel)" stroke="var(--line)"/>
+<rect x="${80+off}" y="88" width="140" height="300" rx="6" fill="var(--belt)"/>
+${k==='slip'?'<g stroke="var(--bg)" stroke-width="2" opacity=".55"><path d="M110 150v40M150 210v40M190 270v40M130 300v40"/></g>':''}
+<rect x="78" y="384" width="5" height="18" fill="var(--red)"/><rect x="217" y="384" width="5" height="18" fill="var(--red)"/>
+<circle cx="40" cy="394" r="9" fill="var(--ink)"/><circle cx="260" cy="394" r="9" fill="var(--ink)"/>
+${bolts.includes('L')?arrow(40):''}${bolts.includes('R')?arrow(260):''}
+<text x="40" y="432" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)" font-family="Mulish">Left bolt</text>
+<text x="260" y="432" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)" font-family="Mulish">Right bolt</text>
+${off?`<path d="M150 230 h${off*2.2}" stroke="var(--red)" stroke-width="3"/><path d="M${150+off*2.2} 230 l${off>0?-9:9} -6 v12 z" fill="var(--red)"/>`:''}`;
+};
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>belt(b.dataset.b));
+belt('left');
+
+/* ---------- Error codes ---------- */
+const std='Switch off and unplug. Wait at least 30 seconds, plug back in and restart. The treadmill may run an automatic calibration cycle.';
+const codes=[
+ ['E01','Motor phase fault',std+' If the code reappears, contact customer service or an authorized service technician.'],
+ ['E02','Motor initialization error','Switch off and unplug. Wait at least 30 seconds, plug back in and restart. Make sure nothing is resting on the belt and the incline mechanism isn\'t blocked during startup. If the code reappears, contact customer service or an authorized service technician.'],
+ ['E03','Encoder error (speed/position sensor)','Switch off and unplug. Wait at least 30 seconds, plug back in and restart once. If the code returns, stop using the treadmill and contact customer service or an authorized service technician.'],
+ ['E04','Belt direction error',std+' If the code reappears, contact customer service or an authorized service technician.'],
+ ['E05','Belt speed error','Stop using the treadmill. Check that the belt isn\'t jammed, over-tightened or blocked by any object, and that the user is within the 265 lb (120 kg) maximum. Restart after checking; it may run an automatic calibration. If the code reappears, contact customer service or an authorized service technician.'],
+ ['E08','Short-circuit protection','Switch off and unplug. Wait at least 1 minute, then plug directly into a grounded wall outlet, with no extension cord or power strip, and restart. If the code appears right after restarting or stays on the display, stop using the treadmill and contact customer service or an authorized service technician. Do not disassemble it or attempt repairs yourself.']
+];
+$('codes').innerHTML=codes.map((c,i)=>`<button class="btn" data-c="${i}">${c[0]}</button>`).join('');
+const code=i=>{$('cCode').textContent=codes[i][0];$('cName').textContent=codes[i][1];$('cAct').textContent=codes[i][2];document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===i))};
+$('codes').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)code(+b.dataset.c)});
+code(4);
+
+/* ---------- Warranty exclusions ---------- */
+const ex=['Commercial, medical, therapeutic, rehabilitation or diagnostic use','More than one person using it at a time','Users over the maximum weight or outside the intended user group','Operating with the handrail folded','Improper installation, storage or moving, or an unstable surface','Outdoor or wet use; rain, water, high humidity, dust, heat or flammable vapors','Wrong voltage, improper power supply, unapproved adapters or damaged cords','Unauthorized disassembly, modification, repair or part replacement','Not cleaning, lubricating, inspecting or maintaining the belt and deck as instructed','Wrong lubricant: motor oil, cooking oil, grease, WD-40, sprays or corrosive cleaners','Over-tightening, improper adjustment, or continued use while the belt slips, drifts or rubs','Water, sweat or cleaner entering the motor area, display, switch, inlet or electronics','Normal wear and tear, cosmetic damage, scratches or discoloration from improper use','Lost or damaged accessories not reported and confirmed at delivery'];
+$('excl').innerHTML=ex.map(x=>`<li>${esc(x)}</li>`).join('');
+
+/* ---------- Video series ---------- */
+const vids=[
+ ['Long','Unbox to first walk: the complete setup','Full walkthrough, about 12–15 min'],
+ ['Long','Maintenance day: clean, lubricate, align','Full walkthrough, about 10 min'],
+ ['Short','Unfold the handrail the safe way','Vertical, under 60 s'],
+ ['Short','The 5-second safety key test','Vertical, under 30 s'],
+ ['Short','4 vibration modes, explained','Vertical, under 60 s'],
+ ['Short','Belt drifting? The quarter-turn fix','Vertical, under 60 s'],
+ ['Short','Lubricate the deck in a minute','Vertical, under 60 s'],
+ ['Short','What E05 means, and what to check','Vertical, under 45 s']
+];
+$('vids').innerHTML=vids.map(v=>`<div class="vid"><div class="thumb${v[0]==='Short'?' v':''}"><i>${v[0]}</i>${esc(v[1])}</div><div class="t">${esc(v[2])}</div></div>`).join('');
+}
+</script>
+</body>
+</html>

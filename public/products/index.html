@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>3D for Product Makers</title>
+<meta name="description" content="Interactive 3D product cards, 3D assembly guides and short ads for brands that sell considered physical products. Built from the photos you already have.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D for product makers · Stephen.Tech">
+<meta property="og:description" content="Interactive 3D product cards, 3D assembly guides and short ads, built from the photos you already have.">
+<meta property="og:image" content="https://stephendottech.pro/products/img/og.jpg">
+<meta property="og:url" content="https://stephendottech.pro/products/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE  calm, plain-spoken studio owner: confident about the craft, honest about the numbers.
+   IDEA   a product's life in two moments: the listing (before they buy) and the box (after it arrives).
+   PICTURE a lineup of real-looking products on a studio floor, each tagged with what a shopper can do to it.
+   COLOUR and TYPE  Stephen.Tech's own: ink navy studio, cool white text, amber only for actions and the tags. Barlow Condensed + Barlow.
+   LAYOUT  headline, then the lineup band edge to edge; two moments side by side; offers as a price list; honest research; proof; one ask. */
+:root{color-scheme:dark;--ink:#090d18;--panel:#111829;--raise:#172038;--line:#24304c;--text:#eceef3;--muted:#a1abc2;--amber:#ff8a3d;--amber-ink:#1b0f05;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow','Helvetica Neue',Arial,sans-serif;--r:14px;--g:max(16px,env(safe-area-inset-left,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;text-wrap:balance;margin:0;text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(36px,4.6vw,52px)}h3{font-size:26px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--g)}
+.band{padding-block:clamp(56px,7vw,96px)}
+.kick{color:var(--amber);font-weight:600;font-size:15px;margin:0 0 12px}
+.lede{color:var(--muted);max-width:40em;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--line);color:var(--text);text-decoration:none;font:600 15px/1 var(--body);white-space:nowrap}
+.btn:hover{border-color:var(--muted)}.btn.go{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}.btn.go:hover{filter:brightness(1.06)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.fine{font-size:13.5px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(9,13,24,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.brand{font:700 24px/1 var(--display);text-decoration:none}.brand b{color:var(--amber)}
+.nav{display:flex;gap:24px;margin-left:auto}.nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}.nav a:hover{color:var(--text)}
+@media(max-width:820px){.nav{display:none}.top .btn{margin-left:auto;padding:0 16px;min-height:40px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Stephen<b>.</b>Tech</a>
+  <nav class="nav" aria-label="Page">
+    <a href="#offers">Offers</a><a href="#research">Research</a><a href="#work">Work</a><a href="/3d/">Live 3D demos</a>
+  </nav>
+  <a class="btn go" href="#contact">Send one product</a>
+</div></header>
+
+<style>
+.hero{padding-block:clamp(44px,6vw,80px) 0}
+.hero h1{font-size:clamp(46px,7vw,92px);line-height:.95;max-width:12em}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero p.lede{font-size:19px;margin:0}
+@media(max-width:860px){.hero .row{grid-template-columns:minmax(0,1fr)}}
+.shelf{position:relative;margin-top:clamp(28px,4vw,48px);padding:clamp(24px,4vw,48px) var(--g) 0;
+  background:radial-gradient(70% 90% at 50% 100%,#1d2850 0%,rgba(29,40,80,0) 70%),linear-gradient(#0b1020,#0e1428 62%,#121a33 62%,#0b1020)}
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,2vw,28px);max-width:1240px;margin:0 auto;align-items:end;padding-bottom:28px}
+.it{display:grid;justify-items:center;gap:12px}
+.it img{width:100%;height:auto;max-width:230px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 22px 18px rgba(0,0,0,.55))}
+.tag{display:inline-flex;gap:6px;align-items:center;padding:7px 12px;border-radius:999px;background:rgba(255,138,61,.12);border:1px solid rgba(255,138,61,.45);color:#ffd2b3;font-size:14px;font-weight:600;white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.shelf .fine{max-width:1240px;margin:0 auto;padding-bottom:18px;text-align:right}
+@media(max-width:720px){.line{grid-template-columns:repeat(3,minmax(0,1fr))}.it:nth-child(n+4){display:none}.tag{font-size:12.5px;padding:6px 9px;white-space:normal;text-align:center}.shelf .fine{text-align:left}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <p class="kick">For brands that make physical products</p>
+    <div class="row">
+      <h1>Let buyers turn it, open it and put it together.</h1>
+      <div>
+        <p class="lede">I turn the photos you already have into interactive 3D product cards, 3D assembly guides and short vertical ads. For grills, coolers, gear, fitness equipment and furniture people want to judge before they spend $300 or more.</p>
+        <div class="acts"><a class="btn go" href="#contact">Send me one product</a><a class="btn" href="/3d/">Try a live 3D card</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="shelf" role="img" aria-label="Five 3D product models on a studio floor: a charcoal grill, a cooler, a carry-on suitcase, a stand mixer and a Dutch oven, each tagged with what shoppers can do">
+    <div class="line">
+      <div class="it"><img src="img/p/hastybake.webp" alt="" width="640" height="640"><span class="tag">Hood opens</span></div>
+      <div class="it"><img src="img/p/yeti.webp" alt="" width="640" height="640"><span class="tag">5 colors</span></div>
+      <div class="it"><img src="img/p/away.webp" alt="" width="640" height="640"><span class="tag">Case opens</span></div>
+      <div class="it"><img src="img/p/kitchenaid.webp" alt="" width="640" height="640"><span class="tag">Head tilts</span></div>
+      <div class="it"><img src="img/p/lecreuset.webp" alt="" width="640" height="640"><span class="tag">3 sizes</span></div>
+    </div>
+    <p class="fine">Concept pieces built from public product photos. Not affiliated with the brands shown.</p>
+  </div>
+</section>
+
+<style>
+.fit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:36px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.box h3{margin-bottom:14px}
+.box ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.box li{padding-left:26px;position:relative;color:var(--muted)}.box li b{color:var(--text);font-weight:600}
+.yes li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border:solid var(--amber);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.no li::before{content:"";position:absolute;left:3px;top:.75em;width:12px;height:2px;background:var(--muted)}
+@media(max-width:960px){.fit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fit"><div class="wrap">
+  <p class="kick">Who this is for</p>
+  <h2>Products people need to see up close.</h2>
+  <p class="lede">3D pays off where photos leave shoppers unsure: the product is pricey, big, has options, moves, or arrives in a box of parts.</p>
+  <div class="fit">
+    <div class="box yes"><h3>A good fit</h3><ul>
+      <li><b>Products from about $300</b> to a few thousand dollars</li>
+      <li><b>Moving parts or options:</b> lids, hoods, doors, folding frames, colors, sizes</li>
+      <li><b>Arrives needing assembly</b> or setup, and your support inbox knows it</li>
+      <li><b>1 to 30 hero products,</b> sold on Shopify, Amazon, WooCommerce or through dealers</li>
+    </ul></div>
+    <div class="box yes"><h3>Who usually calls</h3><ul>
+      <li><b>Founders</b> of small and mid-size product brands</li>
+      <li><b>E-commerce and marketing leads</b> who need product pages and ads that stand out</li>
+      <li><b>Customer service leads</b> tired of the same assembly questions</li>
+      <li><b>Oklahoma makers:</b> grills, smokers, storm shelters, trailers. I can come to you around Tulsa.</li>
+    </ul></div>
+    <div class="box no"><h3>Not a fit</h3><ul>
+      <li>Clothing and shoes: that's a sizing problem, not a 3D one</li>
+      <li>Products under about $100, where the card can't pay for itself</li>
+      <li>Catalogs of thousands of SKUs: you want a configurator platform</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px}
+.mo{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.mo .pic{height:300px;display:grid;place-items:center;position:relative}
+.mo .pic.card{background:radial-gradient(60% 70% at 50% 60%,#26335f,#121a33)}
+.mo .pic.card img{height:250px;width:auto;filter:drop-shadow(0 20px 16px rgba(0,0,0,.5))}
+.mo .chips{position:absolute;left:18px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 11px;border-radius:8px;background:rgba(9,13,24,.78);border:1px solid var(--line);font-size:13.5px;font-weight:600}
+.chip.on{border-color:var(--amber);color:#ffd2b3}
+.mo .pic.guide{background:#f6f6f4;place-items:start center;padding-top:18px}.mo .pic.guide img{width:94%;height:auto}
+.mo .pic.guide .chips .chip{background:#fff;color:#111;border-color:#d9d9d6}.mo .pic.guide .chips .chip.on{background:var(--amber);border-color:var(--amber);color:var(--amber-ink)}
+.mo .tx{padding:26px;display:grid;gap:12px;align-content:start}
+.mo .tx p{margin:0;color:var(--muted)}
+.mo ul{margin:4px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:6px}
+.mo .tx a{color:var(--text);font-weight:600}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.mo .pic{height:250px}.mo .pic.card img{height:200px}}
+</style>
+<section class="band" id="moments" style="padding-top:0"><div class="wrap">
+  <p class="kick">One model, two jobs</p>
+  <h2>Before they buy. After the box arrives.</h2>
+  <p class="lede">I build your product once, accurately, from photos or CAD files. The same model then becomes the card on your product page, the assembly guide in the box and the clips for your ads.</p>
+  <div class="two">
+    <article class="mo">
+      <div class="pic card"><img src="img/p/hastybake.webp" alt="3D model of a charcoal grill" width="640" height="640" loading="lazy">
+        <div class="chips"><span class="chip on">Hood: open</span><span class="chip">Firebox: sear</span><span class="chip">Finish: black</span></div></div>
+      <div class="tx"><h3>Before: the 3D product card</h3>
+        <p>Shoppers spin the product, open what opens and switch colors and sizes. Price, specs and the model name update with every tap.</p>
+        <ul><li>One small file (about 0.2 to 0.8 MB) that embeds with one line</li><li>A Shopify-ready 3D file (GLB and USDZ), plus an Amazon-ready one where your listing qualifies, so you're never locked in</li><li>Works in any modern phone browser, no app</li></ul>
+        <a href="/3d/">Try the live cards →</a></div>
+    </article>
+    <article class="mo">
+      <div class="pic guide"><img src="img/guide.webp" alt="Interactive guide diagram of a treadmill with 14 numbered parts" width="1200" height="545" loading="lazy">
+        <div class="chips"><span class="chip on">3 Safety key</span><span class="chip">Set up</span><span class="chip">Error codes</span></div></div>
+      <div class="tx"><h3>After: the 3D assembly guide</h3>
+        <p>A QR code on the box opens the guide in the phone's browser. Each step shows the parts and the move in 3D, so nobody has to decode a drawing.</p>
+        <ul><li>Built from your official steps; you approve every one</li><li>Printable PDF and short how-to clips from the same model</li><li>QR scans are tracked, so you can see how many buyers use it</li></ul>
+        <a href="/guides/treadmill/">Open the treadmill guide →</a></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.of{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:12px;align-content:start}
+.of.lead{border-color:rgba(255,138,61,.6);background:linear-gradient(var(--raise),var(--panel))}
+.of h3{font-size:25px}
+.price{font:700 40px/1 var(--display);white-space:nowrap}.price small{font:500 15px var(--body);color:var(--muted);margin-left:4px}
+.of p{margin:0;color:var(--muted);font-size:16px}
+.of ul{margin:0;padding-left:18px;color:var(--muted);font-size:15.5px;display:grid;gap:6px}
+.pilot{margin-top:18px;padding:18px 22px;border-radius:var(--r);border:1px dashed rgba(255,138,61,.55);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.pilot b{color:var(--amber)}
+@media(max-width:1060px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.offers{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="offers" style="background:#0c1122;border-block:1px solid var(--line)"><div class="wrap">
+  <p class="kick">Offers</p>
+  <h2>Fixed prices. One product to start.</h2>
+  <p class="lede">Start with your best seller or your most-asked-about product. Every project ends with a private review link before anything goes live.</p>
+  <div class="offers">
+    <div class="of lead"><h3>3D Product Pack</h3><div class="price">$1,500<small>per product</small></div>
+      <p>The card for your product page, plus an ad.</p>
+      <ul><li>Interactive card with every color or finish and 1 to 2 moving parts</li><li>Shopify-ready 3D files, plus Amazon where your listing qualifies</li><li>One 15-second vertical ad from the same model</li><li>Review link within 10 business days</li></ul></div>
+    <div class="of"><h3>Assembly Step Fix</h3><div class="price">$1,000<small>per product</small></div>
+      <p>The 1 to 3 steps your reviews and support emails complain about.</p>
+      <ul><li>Those steps as a 3D web guide</li><li>QR code for the box insert</li><li>A 20 to 30-second how-to clip</li><li>60-day before-and-after check of assembly questions</li></ul></div>
+    <div class="of"><h3>Full Assembly Guide</h3><div class="price">from $2,000<small>per product</small></div>
+      <p>Every step, from unboxing to first use.</p>
+      <ul><li>Interactive guide with parts list</li><li>Printable PDF version</li><li>One round of fixes after 30 days live</li><li>Hosted on your own domain; hosting and updates from $150 a month after launch</li></ul></div>
+    <div class="of"><h3>Monthly 3D Content</h3><div class="price">from $750<small>a month</small></div>
+      <p>For brands that keep launching.</p>
+      <ul><li>New colors, sizes and products added</li><li>2 to 4 new ad clips a month</li><li>Guide hosting and updates when parts change</li><li>A short monthly numbers report</li></ul></div>
+  </div>
+  <div class="pilot"><b>Founding pilot</b><span>The first two brands get the Product Pack or the Step Fix for $750, in exchange for a case study and a look at the before-and-after numbers.</span></div>
+</div></section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:30px;border-top:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.fact .n{font:700 44px/1 var(--display);color:var(--text)}
+.fact p{margin:0;color:var(--muted)}.fact p b{color:var(--text);font-weight:600}
+.fact .src{display:block;margin-top:6px;font-size:13.5px}
+.fact .src a{color:var(--muted)}
+.note94{margin-top:26px;padding:20px 22px;border-left:3px solid var(--amber);background:var(--panel);border-radius:0 var(--r) var(--r) 0;color:var(--muted);max-width:60em}
+.note94 b{color:var(--text)}
+@media(max-width:900px){.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fact{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <p class="kick">What the research says</p>
+  <h2>The honest numbers.</h2>
+  <p class="lede">3D is not magic, and a lot of the statistics online come from companies selling it. Here's what holds up, and where it applies.</p>
+  <div class="facts">
+    <div class="fact"><div class="n">~20%</div><p><b>Higher purchase rate among shoppers who used AR,</b> in a study of 160,000 customers of a cosmetics retailer's app. The authors call the overall impact small, and bigger for more expensive products and less popular brands.
+      <span class="src">Tan, Chandukala &amp; Reddy, <i>Journal of Marketing</i>, 2022 · <a href="https://www.ama.org/press-releases/press-release-from-the-journal-of-marketing-augmented-reality-in-retail-and-its-impact-on-sales/" rel="noopener">press release</a> · <a href="https://insight.kellogg.northwestern.edu/article/selling-niche-products-augmented-reality" rel="noopener">summary</a></span></p></div>
+    <div class="fact"><div class="n">Big items</div><p><b>At a European furniture retailer, AR raised online sales only for large products</b> (above about 1.65 m³). Smaller items showed no clear lift.
+      <span class="src">Pfaff &amp; Spann, <i>Journal of Retailing and Consumer Services</i>, 2025 · <a href="https://epub.ub.uni-muenchen.de/128040/1/Pfaff_Spann_JRCS2025.pdf" rel="noopener">paper</a></span></p></div>
+    <div class="fact"><div class="n">$8.01</div><p><b>Average cost of a support contact by phone, chat or email,</b> against about $0.10 for a self-service contact on a website or app.
+      <span class="src">Gartner, 2019 · <a href="https://www.gartner.com/en/newsroom/press-releases/2019-09-25-gartner-says-only-9--of-customers-report-solving-thei" rel="noopener">press release</a></span></p></div>
+    <div class="fact"><div class="n">−30%</div><p><b>Support calls in a 4-month test</b> of 3D instructions on one product at a national brand whose products take about 7 hours to assemble. Reported by the vendor that sold the guides, so treat it as one example.
+      <span class="src">BILT client story · <a href="https://bilt.ai/client-stories/major-national-brand-improves-star-ratings-slashes-support-costs-by-30/" rel="noopener">case study</a></span></p></div>
+  </div>
+  <p class="note94"><b>About the "94% more conversions" you may have seen:</b> it comes from Shopify, which hasn't published how it was measured, and I couldn't find a method anywhere. I don't quote it. Instead, every project includes a simple plan to measure the card or guide on your own store.</p>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:30px}
+.st{padding:24px 24px 4px 0;display:grid;gap:8px;align-content:start}
+.st+.st{padding-left:24px;border-left:1px solid var(--line)}
+.st .d{font:700 15px var(--body);color:var(--amber)}
+.st p{margin:0;color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.st+.st{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="band" id="process" style="padding-top:0"><div class="wrap">
+  <p class="kick">How it works</p>
+  <h2>You send one product. I do the rest.</h2>
+  <div class="steps">
+    <div class="st"><span class="d">Day 1</span><h3>Send the product</h3><p>Photos from a few angles, dimensions, your color list. CAD files and your current manual speed things up, but aren't required.</p></div>
+    <div class="st"><span class="d">Within 10 business days</span><h3>Review a private link</h3><p>You check the model against the real thing, test it on your phone and ask for changes.</p></div>
+    <div class="st"><span class="d">Launch</span><h3>Embed and measure</h3><p>Paste one line onto your product page, or I install it. Then we compare the numbers before and after.</p></div>
+  </div>
+</div></section>
+
+<style>
+.wall{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.wall a{display:grid;gap:6px;justify-items:center;text-decoration:none;padding:16px 10px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.wall a:hover{border-color:var(--muted)}
+.wall img{width:100%;height:auto;max-width:150px;aspect-ratio:1;object-fit:contain}
+.wall span{font-weight:600;font-size:15px;text-align:center}
+.wall small{color:var(--muted);font-size:13.5px;text-align:center}
+@media(max-width:860px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wall a.g img{aspect-ratio:1;object-fit:contain;background:#f6f6f4;border-radius:10px;padding:8px}
+</style>
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <p class="kick">Built so far</p>
+  <h2>Nine live product cards and a full guide.</h2>
+  <p class="lede">All concept pieces, built from public photos to show the format. Open any of them on your phone.</p>
+  <div class="wall" id="wall"></div>
+  <p class="fine" style="margin-top:14px">Not affiliated with or endorsed by the brands shown.</p>
+</div></section>
+
+<style>
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:26px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;position:relative;font-weight:600;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;color:var(--amber);font-size:24px;font-weight:500}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 18px;color:var(--muted)}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="faq" style="padding-top:0"><div class="wrap">
+  <h2>Questions brands ask</h2>
+  <div class="faq">
+    <div>
+      <details><summary>Shopify already shows 3D models for free. Why pay for this?</summary><p>Shopify's viewer spins a model; it doesn't open the hood, switch finishes or update the price. You get both: the interactive card, and a Shopify-ready 3D file so the free viewer works too (plus an Amazon one where your listing qualifies).</p></details>
+      <details><summary>Do you need CAD files?</summary><p>No. Clear photos from a few angles plus dimensions are enough for most products. CAD makes complex assemblies faster and more exact.</p></details>
+      <details><summary>Will it slow down my product page?</summary><p>Each card is one file of about 0.2 to 0.8 MB and can load only when someone scrolls to it.</p></details>
+    </div>
+    <div>
+      <details><summary>Can't AI generate a 3D model now?</summary><p>It can make a rough shape. It can't yet make your hood open on the right hinge, your firebox move or your assembly steps match the parts in the box. That's the part I build and check.</p></details>
+      <details><summary>Who owns the files?</summary><p>You do. Plain files you can host anywhere, plus the 3D files for Shopify and, where your listing qualifies, Amazon.</p></details>
+      <details><summary>Where are you?</summary><p>Tulsa, Oklahoma. The work is done remotely for brands anywhere, and I'm happy to meet Oklahoma makers in person.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.al{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;text-decoration:none}
+.al img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px}
+.al .ph{aspect-ratio:16/10;border-radius:10px;background:linear-gradient(135deg,#1d2850,#121a33);display:grid;place-items:center;font:700 26px var(--display);color:var(--muted)}
+.al h3{font-size:22px}.al p{margin:4px 0 0;color:var(--muted);font-size:15.5px}
+@media(max-width:860px){.also{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.al{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <p class="kick">Also from Stephen.Tech</p>
+  <div class="also">
+    <a class="al" href="/#services"><div class="ph">$799+</div><div><h3>Websites and automation</h3><p>Lead-generation websites and AI follow-up systems for service businesses.</p></div></a>
+    <a class="al" href="#contact"><img src="img/wyatt.webp" alt="A 3D event page built from a concert flyer"><div><h3>3D event launch pages</h3><p>A festival or big-show flyer turned into a scroll-driven 3D page with ticket tracking.</p></div></a>
+  </div>
+</div></section>
+
+<style>
+.ask{margin-block:clamp(40px,6vw,80px);padding:clamp(28px,5vw,56px);border-radius:20px;background:radial-gradient(60% 120% at 85% 50%,rgba(255,138,61,.16),transparent 70%),var(--panel);border:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.ask h2{font-size:clamp(36px,4.6vw,56px)}
+.ask p{margin:12px 0 0;color:var(--muted);max-width:36em}
+.ask .ways{display:grid;gap:12px;justify-items:start}
+.ask .ways span{font-size:14.5px;color:var(--muted)}
+@media(max-width:820px){.ask{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:0 48px;color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:8px 24px}
+</style>
+<section class="wrap" id="contact">
+  <div class="ask">
+    <div><h2>Send me one product.</h2><p>A link to the product page is enough. I'll reply with what the card or guide would show, what it takes, and which offer fits. No call needed unless you want one.</p></div>
+    <div class="ways">
+      <a class="btn go" href="mailto:stephen.tech139@gmail.com?subject=3D%20for%20one%20product">Email Stephen</a>
+      <span>stephen.tech139@gmail.com</span>
+      <a class="btn" href="https://wa.me/19713579090" rel="noopener">WhatsApp</a>
+      <span>+1 971-357-9090</span>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>Stephen.Tech · Design / Development / Automation · Tulsa, Oklahoma</span><a href="/">stephendottech.pro</a></footer>
+
+<script>
+{
+  const CARDS = [
+    ['hastybake','Hasty-Bake Legacy','Grill · hood, firebox'],['yeti','YETI Tundra 45','Cooler · lid, 5 colors'],
+    ['away','Away Carry-On','Luggage · opens, 8 colors'],['kitchenaid','KitchenAid Artisan','Mixer · head tilts'],
+    ['lecreuset','Le Creuset Dutch Oven','Cookware · 3 sizes'],['smeg','Smeg Toaster','Appliance · lever, 6 colors'],
+    ['polaroid','Polaroid Now','Camera · takes a photo'],['theragun','Theragun Prime','Fitness · heads, power'],
+    ['stanley','Stanley Quencher','Drinkware · lid modes']
+  ];
+  const demo = '/3d/';
+  document.getElementById('wall').innerHTML = CARDS.map(([s, n, d]) =>
+    `<a href="${demo}#${s}"><img src="img/p/${s}.webp" alt="" width="640" height="640"><span>${n}</span><small>${d}</small></a>`).join('')
+    + `<a class="g" href="/guides/treadmill/"><img src="img/guide.webp" alt="" width="1200" height="545" loading="lazy"><span>Treadmill owner's guide</span><small>Interactive manual · 14 parts</small></a>`;
+}
+</script>
+</body>
+</html>
