@@ -132,6 +132,7 @@ export function OrbitHome() {
               <a href="#work">Work</a>
               <a href="#services">Services</a>
               <a href="#proof">Proof</a>
+              <a href="/products/">3D for product makers</a>
             </nav>
             <button className={styles.headerCta} type="button" onClick={openContact}>
               Book a consultation
@@ -395,7 +396,7 @@ export function OrbitHome() {
           </section>
         </main>
 
-        <footer className={styles.footer}>
+        <footer id="contact" className={styles.footer}>
           <div className={styles.footerLead}>
             <p className={styles.eyebrow}>Have a live opportunity?</p>
             <h2>
@@ -441,6 +442,9 @@ export function OrbitHome() {
           </div>
           <div className={styles.footerBase}>
             <span>Stephen.Tech</span>
+            <a className={styles.textAction} href="/products/">
+              3D for product makers
+            </a>
             <span>Design / Development / Automation</span>
             <span>© {new Date().getFullYear()}</span>
           </div>

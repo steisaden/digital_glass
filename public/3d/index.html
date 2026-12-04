@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>3D Product Cards · Stephen.Tech</title>
+<meta name="description" content="Interactive 3D product cards built from the product photos you already have. Try ten live demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the live card is the hero. A product rail sits beside the stage on desktop and above it on phones;
+   everything after the stage is short, scannable proof and one ask. Dark, studio-lit, amber only where it means "act". */
+:root {
+  --ink: #090d18;          /* page ground: the studio backdrop the products are lit against */
+  --panel: #111829;        /* raised surfaces */
+  --line: #23304d;         /* hairlines and outlines */
+  --text: #eceef3;         /* primary text, cool white so the products keep the warmth */
+  --muted: #9aa5bd;        /* secondary text */
+  --amber: #ff8a3d;        /* the one accent: calls to action and the words that carry the promise */
+  --amber-ink: #1b0f05;    /* text on amber */
+  --display: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;  /* the cards' own display face */
+  --body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --r: 14px;
+  --wrap: 1240px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 80px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.55 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ink); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; }
+.mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; margin: 0; line-height: .95; }
+.a { color: var(--amber); }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(9, 13, 24, .86); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { font: 700 24px/1 var(--display); text-decoration: none; letter-spacing: .01em; }
+.brand b { color: var(--amber); }
+.nav { display: flex; gap: 24px; margin-left: auto; }
+.nav a { text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; }
+.nav a:hover { color: var(--text); }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 22px; font: 600 15px/1 var(--body);
+  text-decoration: none; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn.go { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+.btn.go:hover { filter: brightness(1.06); }
+@media (max-width: 760px) { .nav { display: none; } .top .btn { margin-left: auto; padding: 10px 16px; } }
+
+/* hero */
+.hero { padding-block: 64px 36px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+.hero h1 { font-size: clamp(50px, 7.4vw, 100px); font-weight: 700; text-transform: uppercase; letter-spacing: -0.005em; }
+.hero p { margin: 0; color: var(--muted); font-size: 19px; max-width: 34em; }
+.hero .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.hero .side { display: grid; gap: 18px; padding-bottom: 8px; }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 40px 24px; } }
+
+/* demo: rail + stage */
+.demo { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+.rail { display: grid; gap: 6px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 84px); }
+.pick { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 10px 8px 8px;
+  border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.pick:hover { background: var(--panel); }
+.pick[aria-pressed="true"] { background: var(--panel); border-color: var(--line); }
+.pick[aria-pressed="true"] .nm::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); margin-left: 8px; vertical-align: 2px; }
+.pick img { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; background: radial-gradient(closest-side, #1e2846, transparent); }
+.pick .nm { display: block; font: 700 19px/1.05 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.pick .tr { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.3; margin-top: 3px; }
+.stage { min-width: 0; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.bar h2 { font-size: 26px; text-transform: uppercase; }
+.bar .try { color: var(--muted); font-size: 15px; }
+.bar .try b { color: var(--text); font-weight: 600; }
+.bar a { margin-left: auto; font-size: 14px; color: var(--muted); }
+.frame { position: relative; background: var(--panel); }
+.frame iframe { display: block; width: 100%; height: 760px; border: 0; background: transparent; }
+.frame .wait { position: absolute; inset: 0; display: grid; place-items: center; background: var(--panel); color: var(--muted); font: 500 13px var(--mono);
+  letter-spacing: .08em; text-transform: uppercase; transition: opacity .3s; }
+.frame.ready .wait { opacity: 0; pointer-events: none; }
+.how { padding: 12px 18px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+@media (max-width: 960px) {
+  .demo { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rail { position: static; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+  .pick { grid-template-columns: 1fr; justify-items: center; text-align: center; width: 96px; flex: 0 0 auto; scroll-snap-align: start; padding: 10px 6px; }
+  .pick .tr { display: none; }
+  .pick .nm { font-size: 15px; }
+  .pick[aria-pressed="true"] .nm::after { display: none; }
+  .pick[aria-pressed="true"] { border-color: var(--amber); }
+  .frame iframe { height: 1180px; }
+}
+@media (max-width: 600px) {
+  .stage { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); border-radius: 0; border-inline: 0; }
+  .rail { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); scroll-padding-inline: 16px; }
+}
+
+/* sections */
+section { padding-block: 72px 0; }
+.sh { display: grid; gap: 10px; margin-bottom: 28px; max-width: 46em; }
+.sh h2 { font-size: clamp(38px, 5vw, 60px); text-transform: uppercase; }
+.sh p { margin: 0; color: var(--muted); }
+.gets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.get { min-width: 0; grid-template-columns: minmax(0, 1fr); padding: 24px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
+.get h3 { font-size: 30px; text-transform: uppercase; }
+.get p { margin: 0; color: var(--muted); }
+.code { position: relative; margin-top: 6px; }
+.code pre { margin: 0; overflow-x: auto; padding: 14px 16px; border-radius: 10px; background: var(--ink); border: 1px solid var(--line);
+  font: 400 12.5px/1.6 var(--mono); color: #c9d2e6; }
+.code button { position: absolute; top: 8px; right: 8px; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+  background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; cursor: pointer; }
+@media (max-width: 860px) { .gets { grid-template-columns: minmax(0, 1fr); } }
+
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); counter-reset: s; }
+.step { padding: 22px 22px 6px 0; display: grid; gap: 8px; align-content: start; }
+.step + .step { padding-left: 22px; border-left: 1px solid var(--line); }
+.step::before { counter-increment: s; content: "0" counter(s); font: 500 13px var(--mono); color: var(--amber); letter-spacing: .1em; }
+.step h3 { font-size: 28px; text-transform: uppercase; }
+.step p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } .step + .step { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
+
+.film { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.film video { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r); background: #000; border: 1px solid var(--line); display: block; }
+.film .sh { margin: 0; }
+@media (max-width: 860px) { .film { grid-template-columns: minmax(0, 1fr); } }
+
+.ask { margin-top: 80px; padding: 48px clamp(20px, 5vw, 56px); border-radius: 20px; background:
+  radial-gradient(60% 120% at 85% 50%, rgba(255, 138, 61, .16), transparent 70%), var(--panel); border: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.ask h2 { font-size: clamp(36px, 4.6vw, 58px); text-transform: uppercase; }
+.ask p { margin: 10px 0 0; color: var(--muted); max-width: 36em; }
+.ask .acts { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 760px) { .ask { grid-template-columns: minmax(0, 1fr); } }
+
+footer { padding-block: 40px 48px; color: var(--muted); font-size: 13.5px; display: grid; gap: 8px; }
+footer .row { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+footer .fine { max-width: 60em; opacity: .8; }
+</style>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D Product Cards · Stephen.Tech">
+<meta property="og:description" content="Interactive 3D product cards built from the product photos you already have. Try ten live demos.">
+<meta property="og:image" content="https://stephendottech.pro/3d/video/poster.jpg">
+<meta property="og:url" content="https://stephendottech.pro/3d/">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://stephendottech.pro/">Stephen<b>.</b>Tech</a>
+    <nav class="nav" aria-label="Main">
+      <a href="https://stephendottech.pro/#work">Work</a>
+      <a href="https://stephendottech.pro/#services">Services</a>
+      <a href="https://stephendottech.pro/#proof">Proof</a>
+    </nav>
+    <a class="btn go" href="https://www.stephendottech.pro/#contact">Book a consultation</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="mono">Image-to-3D product cards</div>
+      <h1>Let shoppers <span class="a">hold it</span> before they buy.</h1>
+    </div>
+    <div class="side">
+      <p>I turn the product photos you already have into a 3D card for your product page. Shoppers turn it, open it and switch colors on any phone, without leaving the listing.</p>
+      <div class="acts">
+        <a class="btn go" href="#demo">Try a live card</a>
+        <a class="btn" href="#film">Watch the 40-second spot</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo" id="demo">
+    <div class="rail" id="rail" role="group" aria-label="Choose a product"></div>
+    <div class="stage">
+      <div class="bar">
+        <h2 id="pName">Away Bigger Carry-On</h2>
+        <span class="try" id="pTry"></span>
+        <a id="pOpen" href="cards/away.html" target="_blank" rel="noopener">Open full screen ↗</a>
+      </div>
+      <div class="frame" id="frame">
+        <iframe id="card" title="Live 3D product card" loading="eager"></iframe>
+        <div class="wait">Loading the 3D model…</div>
+      </div>
+      <div class="how">Drag to turn. Pinch or scroll to zoom. Use the buttons on the card to open, switch and recolor.</div>
+    </div>
+  </div>
+
+  <section id="gets">
+    <div class="sh">
+      <div class="mono">What goes on your product page</div>
+      <h2>The closest thing to <span class="a">picking it up</span>.</h2>
+    </div>
+    <div class="gets">
+      <div class="get">
+        <h3>Built from your photos</h3>
+        <p>Send the listing photos, the dimensions and the colors you sell. No studio day, no reshoot, no CAD files. I measure the shape from the photos and match each color to your own product shots.</p>
+      </div>
+      <div class="get">
+        <h3>Every option that sells it</h3>
+        <p>Colors, sizes and the parts that move: lids, hoods, handles, shutters, levers. Each one is a tap, and price, specs and the model name update with it.</p>
+      </div>
+      <div class="get">
+        <h3>One embed</h3>
+        <p>Each card is a single self-contained file of about 0.2 to 0.8 MB. It goes onto Shopify, Squarespace, Webflow or WordPress with one line.</p>
+        <div class="code"><pre id="snip">&lt;iframe src="/3d/cards/away.html"
+  title="Away Bigger Carry-On in 3D"
+  style="width:100%;height:760px;border:0"
+  loading="lazy"&gt;&lt;/iframe&gt;</pre><button type="button" id="copy">Copy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="sh">
+      <div class="mono">How a card gets made</div>
+      <h2>Three steps. You only do the first.</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Send the photos</h3><p>Product shots from a few angles, the dimensions and your color list. Your current listing photos are usually enough.</p></div>
+      <div class="step"><h3>I build the card</h3><p>Model, materials, moving parts and colors, checked against your photos. You review it on a private link and ask for changes.</p></div>
+      <div class="step"><h3>It goes live</h3><p>Paste the embed onto the product page, or I install it for you. It works the same on desktop and phone.</p></div>
+    </div>
+  </section>
+
+  <section id="film">
+    <div class="film">
+      <video controls playsinline preload="metadata" poster="video/poster.jpg" aria-label="Stephen.Tech 3D product cards commercial">
+        <source src="video/stephen-tech-3d-cards.mp4" type="video/mp4">
+      </video>
+      <div class="sh">
+        <div class="mono">The spot · 0:39</div>
+        <h2>Ten products. <span class="a">Real models</span>, real moving parts.</h2>
+        <p>Every shot in the commercial is one of the live cards on this page, filmed straight from the browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ask">
+    <div>
+      <h2>Have a product shoppers need to <span class="a">see up close</span>?</h2>
+      <p>Send me one product. I'll tell you what the card would show, what it takes, and what it costs.</p>
+    </div>
+    <div class="acts">
+      <a class="btn go" href="https://www.stephendottech.pro/#contact">Book a consultation</a>
+      <a class="btn" href="https://stephendottech.pro/#work">See more work</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="row"><span>Stephen.Tech</span><span>Design / Development / Automation</span><span>Tulsa, Oklahoma</span></div>
+    <div class="fine">The product cards on this page are concept pieces built from public product photos to show the format. Stephen.Tech is not affiliated with or endorsed by the brands shown, and prices and specs are from the brands' own listings at the time of building.</div>
+  </footer>
+</main>
+
+<script>
+const PRODUCTS = [
+  { slug: 'away', name: 'Away Bigger Carry-On', short: 'Away', try: 'Open the case · raise the handle · 8 colors' },
+  { slug: 'kitchenaid', name: 'KitchenAid Artisan', short: 'KitchenAid', try: 'Tilt the head · start the mixer · 6 colors' },
+  { slug: 'smeg', name: 'Smeg 2-Slice Toaster', short: 'Smeg', try: 'Press the lever · 6 colors' },
+  { slug: 'lecreuset', name: 'Le Creuset Dutch Oven', short: 'Le Creuset', try: 'Lift the lid · 3 sizes · 6 colors' },
+  { slug: 'hastybake', name: 'Hasty-Bake Legacy 131', short: 'Hasty-Bake', try: 'Open the hood · bake, sear, smoke · full pitch page', tall: true },
+  { slug: 'yeti', name: 'YETI Tundra 45', short: 'YETI', try: 'Open the lid · 5 colors' },
+  { slug: 'polaroid', name: 'Polaroid Now Gen 3', short: 'Polaroid', try: 'Take a photo · 8 colorways' },
+  { slug: 'theragun', name: 'Theragun Prime', short: 'Theragun', try: 'Power on · swap heads · 2 colors' },
+  { slug: 'stanley', name: 'Stanley Quencher', short: 'Stanley', try: 'Straw, sip or closed · 8 colors' },
+  { slug: 'pump', name: 'TitanMax Pro Pump', short: 'TitanMax', try: 'Read the gauge · 3 colors' },
+];
+const rail = document.getElementById('rail'), frameBox = document.getElementById('frame'), card = document.getElementById('card');
+const pName = document.getElementById('pName'), pTry = document.getElementById('pTry'), pOpen = document.getElementById('pOpen');
+let current = null, ro = null;
+
+for (const p of PRODUCTS) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pick'; b.dataset.slug = p.slug; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<img src="thumbs/${p.slug}.webp" alt="" width="56" height="56" loading="lazy"><span><span class="nm">${p.short}</span><span class="tr">${p.try}</span></span>`;
+  b.addEventListener('click', () => { show(p.slug); if (matchMedia('(max-width: 960px)').matches) frameBox.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+  rail.append(b);
+}
+
+function fit() {
+  // grow the frame to the card's own height (same-origin), so the card never scrolls inside the page
+  const p = PRODUCTS.find((x) => x.slug === current);
+  if (p && p.tall) { card.style.height = matchMedia('(max-width: 960px)').matches ? '760px' : '820px'; card.scrolling = 'yes'; return; }
+  try {
+    // measure the body, not the document: the document is never shorter than the iframe, so it could only grow
+    const d = card.contentDocument, b = d.body, cs = d.defaultView.getComputedStyle(b);
+    const h = Math.ceil(b.getBoundingClientRect().height + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom));
+    if (h > 200) card.style.height = Math.min(h, 2400) + 'px';
+  } catch (e) { /* cross-origin host: keep the CSS height */ }
+}
+
+function show(slug) {
+  if (slug === current) return;
+  const p = PRODUCTS.find((x) => x.slug === slug) || PRODUCTS[0];
+  current = p.slug;
+  for (const b of rail.children) b.setAttribute('aria-pressed', String(b.dataset.slug === p.slug));
+  pName.textContent = p.name; pTry.innerHTML = 'Try: <b>' + p.try.split(' · ')[0] + '</b>' + (p.try.includes(' · ') ? ' · ' + p.try.split(' · ').slice(1).join(' · ') : '');
+  pOpen.href = `cards/${p.slug}.html`;
+  frameBox.classList.remove('ready');
+  card.style.height = ''; card.removeAttribute('scrolling');
+  card.title = p.name + ' in 3D';
+  card.src = `cards/${p.slug}.html`;
+  watchCard();
+  try { history.replaceState(null, '', '#' + p.slug); } catch (e) { /* hash routing is optional */ }
+}
+
+const EMBED_CSS = 'body > .wrap > .top { display: none; } body { margin: 0; padding-top: 16px !important; } @media (max-width: 600px) { body { padding-left: 10px !important; padding-right: 10px !important; } }';
+let watch = 0;
+function attach() {
+  // runs as soon as the card's document is parsed (well before its model finishes loading), and again on load
+  try {
+    const d = card.contentDocument;
+    if (!d || d.readyState === 'loading' || !d.location.href.includes('cards/' + current + '.html')) return false;
+    const p = PRODUCTS.find((x) => x.slug === current);
+    // the card's own masthead repeats this page's header, so hide it while embedded here
+    if (p && !p.tall && !d.getElementById('embed-css')) { const st = d.createElement('style'); st.id = 'embed-css'; st.textContent = EMBED_CSS; d.head.append(st); }
+    if (ro) ro.disconnect();
+    ro = new ResizeObserver(fit);
+    ro.observe(d.body);
+  } catch (e) { /* cross-origin host: fixed height, card shown as is */ }
+  frameBox.classList.add('ready');
+  fit();
+  return true;
+}
+function watchCard() {
+  clearInterval(watch);
+  let n = 0;
+  watch = setInterval(() => { if (attach() || ++n > 200) clearInterval(watch); }, 100);
+}
+card.addEventListener('load', () => { clearInterval(watch); attach(); });
+addEventListener('resize', fit);
+
+const fromHash = location.hash.slice(1);
+show(PRODUCTS.some((p) => p.slug === fromHash) ? fromHash : 'away');
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (PRODUCTS.some((p) => p.slug === h)) show(h); });
+
+document.getElementById('copy').addEventListener('click', async (e) => {
+  const text = document.getElementById('snip').textContent;
+  try { await navigator.clipboard.writeText(text); e.target.textContent = 'Copied'; }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(document.getElementById('snip')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = 'Selected'; }
+  setTimeout(() => { e.target.textContent = 'Copy'; }, 1800);
+});
+</script>
+
+</body>
+</html>
