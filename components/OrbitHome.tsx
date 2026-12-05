@@ -133,6 +133,8 @@ export function OrbitHome() {
               <a href="#services">Services</a>
               <a href="#proof">Proof</a>
               <a href="/products/">3D for product makers</a>
+              <a href="/3d/">3D cards</a>
+              <a href="/guides/treadmill/">Treadmill guide</a>
             </nav>
             <button className={styles.headerCta} type="button" onClick={openContact}>
               Book a consultation
